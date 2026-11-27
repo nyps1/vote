@@ -69,7 +69,12 @@ const partyDistribution = computed(() => {
     .sort((a, b) => b.count - a.count);
 });
 
-function renderTopicBarChart() {
+/**
+ * 繪製「政見涵蓋議題頻率分布」橫向長條圖。
+ * @param animate - 是否啟用長條寬度展開過渡動畫；視窗縮放重繪時設為 false 以避免閃爍。
+ * @returns 無回傳值，直接更新 barChartContainer 內之 SVG DOM。
+ */
+function renderTopicBarChart(animate = true): void {
   const container = barChartContainer.value;
   if (!container) return;
 
@@ -143,8 +148,9 @@ function renderTopicBarChart() {
     .attr('rx', 6)
     .attr('fill', '#EAE2D3');
 
-  // Value bar
+  // Value bar — explicitly invoke d3.transition() so Rollup preserves d3-transition in production builds
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shouldAnimate = animate && !reducedMotion;
   const bars = rows
     .append('rect')
     .attr('x', 0)
@@ -152,14 +158,11 @@ function renderTopicBarChart() {
     .attr('height', y.bandwidth())
     .attr('rx', 6)
     .attr('fill', (_d, i) => (i === 0 ? '#8F4F24' : '#35322E'))
-    .attr('width', reducedMotion ? (d) => x(d.count) : 0);
+    .attr('width', shouldAnimate ? 0 : (d) => x(d.count));
 
-  if (!reducedMotion) {
-    bars
-      .transition()
-      .duration(420)
-      .ease(d3.easeCubicOut)
-      .attr('width', (d) => x(d.count));
+  if (shouldAnimate) {
+    const barTransition = d3.transition().duration(420).ease(d3.easeCubicOut);
+    bars.transition(barTransition).attr('width', (d) => x(d.count));
   }
 
   // Left topic label
@@ -254,18 +257,52 @@ function renderPartyDonutChart() {
     .text('位候選人');
 }
 
-function renderAllCharts() {
-  renderTopicBarChart();
-  renderPartyDonutChart();
+/**
+ * 統籌重繪政見議題長條圖與推薦政黨環形圖，並以獨立錯誤邊界隔離兩者渲染。
+ * @param animate - 是否啟用長條圖初次／切換篩選過渡動畫。
+ * @returns 無回傳值。
+ */
+function renderAllCharts(animate = true): void {
+  try {
+    renderTopicBarChart(animate);
+  } catch (err) {
+    console.error('[PolicyAnalyticsCharts] Failed to render topic bar chart:', err);
+  }
+  try {
+    renderPartyDonutChart();
+  } catch (err) {
+    console.error('[PolicyAnalyticsCharts] Failed to render party donut chart:', err);
+  }
 }
 
 let resizeObserver: ResizeObserver | null = null;
+let lastBarWidth = 0;
+let lastPartyWidth = 0;
 
 onMounted(() => {
-  renderAllCharts();
+  lastBarWidth = barChartContainer.value?.clientWidth ?? 0;
+  lastPartyWidth = partyChartContainer.value?.clientWidth ?? 0;
+  renderAllCharts(true);
 
   resizeObserver = new ResizeObserver(() => {
-    renderAllCharts();
+    const nextBarWidth = barChartContainer.value?.clientWidth ?? 0;
+    const nextPartyWidth = partyChartContainer.value?.clientWidth ?? 0;
+    if (nextBarWidth !== lastBarWidth) {
+      lastBarWidth = nextBarWidth;
+      try {
+        renderTopicBarChart(false);
+      } catch (err) {
+        console.error('[PolicyAnalyticsCharts] Failed to resize topic bar chart:', err);
+      }
+    }
+    if (nextPartyWidth !== lastPartyWidth) {
+      lastPartyWidth = nextPartyWidth;
+      try {
+        renderPartyDonutChart();
+      } catch (err) {
+        console.error('[PolicyAnalyticsCharts] Failed to resize party donut chart:', err);
+      }
+    }
   });
 
   if (barChartContainer.value) resizeObserver.observe(barChartContainer.value);
@@ -273,7 +310,7 @@ onMounted(() => {
 });
 
 watch(selectedScope, () => {
-  renderAllCharts();
+  renderAllCharts(true);
 });
 
 onUnmounted(() => {
