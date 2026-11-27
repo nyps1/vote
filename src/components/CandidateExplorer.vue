@@ -864,7 +864,7 @@ onUnmounted(() => {
         </div>
 
         <p class="mt-4 text-xs" style="color: var(--color-text-muted)">
-          註：「標記已閱」進度僅儲存於您本機瀏覽器（`localStorage`），不會傳送至任何外部伺服器。
+          註：「標記已閱」進度僅儲存於您本機瀏覽器（<code>localStorage</code>），不會傳送至任何外部伺服器。
         </p>
       </div>
     </div>
