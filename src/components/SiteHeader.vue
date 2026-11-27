@@ -99,12 +99,12 @@ onUnmounted(() => {
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="主導覽列" class="hidden items-center gap-1 md:flex">
+      <nav aria-label="主導覽列" class="hidden items-center gap-1 lg:flex">
         <a
           v-for="item in navItems"
           :key="item.id"
           :href="`#${item.id}`"
-          class="inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold no-underline"
+          class="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold no-underline"
           :style="
             activeSection === item.id
               ? {
@@ -121,10 +121,10 @@ onUnmounted(() => {
         </a>
       </nav>
 
-      <!-- Mobile Menu Button -->
+      <!-- Mobile / Tablet Menu Button -->
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border md:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border lg:hidden"
         style="
           background-color: var(--color-bg-surface);
           border-color: var(--color-border-strong);
@@ -145,7 +145,7 @@ onUnmounted(() => {
       v-if="mobileMenuOpen"
       id="mobile-nav-panel"
       aria-label="行動版導覽選單"
-      class="border-t px-4 py-3 md:hidden"
+      class="border-t px-4 py-3 lg:hidden"
       style="
         background-color: var(--color-bg-surface);
         border-color: var(--color-border);

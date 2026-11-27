@@ -339,7 +339,7 @@ onUnmounted(() => {
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Chart A: Policy Topics Horizontal Bar Chart -->
-        <div class="surface-card rounded-2xl p-6 lg:col-span-7">
+        <div class="surface-card rounded-2xl p-4 sm:p-6 lg:col-span-7">
           <div class="mb-4 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <BarChart3
@@ -418,7 +418,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Chart B: Party Composition & Seat Ratio -->
-        <div class="surface-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+        <div class="surface-card flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-5">
           <div>
             <div class="mb-4 flex items-center gap-2">
               <PieChart

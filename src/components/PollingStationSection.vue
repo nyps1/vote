@@ -83,7 +83,7 @@ onMounted(() => {
       </div>
 
       <!-- Interactive Neighborhood Finder -->
-      <div class="surface-card mb-8 rounded-2xl p-6">
+      <div class="surface-card mb-8 rounded-2xl p-4 sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-serif-editorial flex items-center gap-2 text-lg font-bold">
             <MapPin
@@ -215,9 +215,74 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- Complete 7-Station Directory Table -->
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+        <!-- Mobile Stacked Polling Station Cards (< md) -->
+        <div class="mt-6 space-y-3 md:hidden">
+          <div
+            v-for="st in QINGXIANG_POLLING_STATIONS"
+            :key="`m-${st.code}`"
+            class="rounded-xl border p-4 transition-colors"
+            :style="{
+              borderColor:
+                matchedStation?.code === st.code
+                  ? 'var(--color-accent-charcoal)'
+                  : 'var(--color-border)',
+              backgroundColor:
+                matchedStation?.code === st.code
+                  ? 'var(--color-bg-accent-soft)'
+                  : 'var(--color-bg-canvas)',
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-mono-tabular rounded px-2 py-0.5 text-xs font-bold"
+                style="
+                  background-color: var(--color-accent-charcoal);
+                  color: var(--color-on-charcoal);
+                "
+              >
+                編號 {{ st.code }}
+              </span>
+              <span class="font-mono-tabular text-xs font-semibold" style="color: var(--color-accent-terracotta)">
+                {{ st.neighborhoodDisplay }}
+              </span>
+            </div>
+
+            <p class="mt-2 flex items-center gap-1.5 text-sm font-bold" style="color: var(--color-text-primary)">
+              <Building2
+                class="h-4 w-4 shrink-0"
+                :stroke-width="1.75"
+                style="color: var(--color-text-muted)"
+                aria-hidden="true"
+              />
+              {{ st.name }}
+            </p>
+            <p class="mt-1 text-xs leading-relaxed" style="color: var(--color-text-secondary)">
+              {{ st.address }}
+            </p>
+            <p v-if="st.note" class="mt-1 text-xs font-medium" style="color: var(--color-accent-terracotta)">
+              {{ st.note }}
+            </p>
+
+            <a
+              :href="googleMapsUrl(st)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold no-underline"
+              style="
+                background-color: var(--color-bg-surface);
+                border-color: var(--color-border-strong);
+                color: var(--color-text-primary);
+              "
+            >
+              <Navigation class="h-3.5 w-3.5" :stroke-width="1.75" aria-hidden="true" />
+              開啟 Google 地圖導航
+            </a>
+          </div>
+        </div>
+
+        <!-- Complete 7-Station Directory Table (>= md) -->
+        <div class="mt-6 hidden overflow-x-auto md:block">
+          <table class="w-full border-collapse text-left text-sm">
             <thead>
               <tr
                 class="border-b text-xs font-semibold"
@@ -269,7 +334,7 @@ onMounted(() => {
                     :href="googleMapsUrl(st)"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[36px] items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-semibold no-underline"
+                    class="inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-semibold no-underline"
                     style="
                       background-color: var(--color-bg-canvas);
                       border-color: var(--color-border-strong);

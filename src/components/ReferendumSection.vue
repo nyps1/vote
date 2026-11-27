@@ -71,10 +71,16 @@ function renderThresholdGauge() {
 
   d3.select(container).selectAll('*').remove();
 
-  const width = Math.max(container.clientWidth, 280);
+  const width = Math.max(container.clientWidth, 240);
+  const isCompact = width < 420;
   const height = 116;
-  const margin = { top: 26, right: 16, bottom: 28, left: 16 };
-  const innerW = width - margin.left - margin.right;
+  const margin = {
+    top: 26,
+    right: isCompact ? 10 : 16,
+    bottom: 28,
+    left: isCompact ? 10 : 16,
+  };
+  const innerW = Math.max(width - margin.left - margin.right, 160);
 
   const total = REFERENDUM_22.eligibleVoters;
   const threshold = REFERENDUM_22.passThreshold;
@@ -83,8 +89,9 @@ function renderThresholdGauge() {
   const svg = d3
     .select(container)
     .append('svg')
-    .attr('width', width)
+    .attr('width', '100%')
     .attr('height', height)
+    .attr('viewBox', `0 0 ${width} ${height}`)
     .attr('role', 'img')
     .attr(
       'aria-label',
@@ -134,12 +141,12 @@ function renderThresholdGauge() {
     .attr('stroke-dasharray', '4,3');
 
   g.append('text')
-    .attr('x', threshX)
+    .attr('x', isCompact ? Math.max(0, threshX - 10) : threshX)
     .attr('y', -2)
-    .attr('text-anchor', 'middle')
+    .attr('text-anchor', isCompact ? 'start' : 'middle')
     .attr('fill', '#2D2B28')
     .style('font-family', 'JetBrains Mono, monospace')
-    .style('font-size', '11px')
+    .style('font-size', isCompact ? '10.5px' : '11px')
     .style('font-weight', '700')
     .text('25% 門檻 (500.1萬票)');
 
@@ -153,7 +160,7 @@ function renderThresholdGauge() {
       .attr('text-anchor', t === 0 ? 'start' : t === 1 ? 'end' : 'middle')
       .attr('fill', '#635E56')
       .style('font-family', 'JetBrains Mono, monospace')
-      .style('font-size', '11px')
+      .style('font-size', isCompact ? '10px' : '11px')
       .text(`${Math.round(t * 100)}%`);
   }
 }
@@ -274,7 +281,7 @@ onUnmounted(() => {
       <!-- Two-Column: Threshold Simulator (D3) + Legal Effects -->
       <div class="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- D3 Interactive Threshold Simulator -->
-        <div class="surface-card rounded-2xl p-6 lg:col-span-7">
+        <div class="surface-card rounded-2xl p-4 sm:p-6 lg:col-span-7">
           <div class="mb-3 flex items-center gap-2">
             <SlidersHorizontal
               class="h-5 w-5"
@@ -398,7 +405,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Legal Effect & Procedural Note -->
-        <div class="surface-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+        <div class="surface-card flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-5">
           <div>
             <div class="mb-3 flex items-center gap-2">
               <Scale
@@ -588,11 +595,11 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- 5 Official Televised Debates Table -->
-      <div class="surface-card rounded-2xl p-6">
+      <!-- 5 Official Televised Debates: Mobile Cards (< md) + Desktop Table (>= md) -->
+      <div class="surface-card rounded-2xl p-4 sm:p-6">
         <div class="mb-4 flex items-center gap-2">
           <Tv
-            class="h-5 w-5"
+            class="h-5 w-5 shrink-0"
             :stroke-width="1.75"
             style="color: var(--color-accent-terracotta)"
             aria-hidden="true"
@@ -602,8 +609,39 @@ onUnmounted(() => {
           </h3>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+        <!-- Mobile Stacked Cards -->
+        <div class="space-y-3 md:hidden">
+          <div
+            v-for="d in REFERENDUM_22.debates"
+            :key="`m-${d.round}`"
+            class="rounded-xl border p-3.5 text-sm"
+            style="
+              background-color: var(--color-bg-canvas);
+              border-color: var(--color-border);
+            "
+          >
+            <div class="mb-2 flex items-center justify-between gap-2 border-b pb-2" style="border-color: var(--color-border)">
+              <span class="font-mono-tabular text-xs font-bold">第 {{ d.round }} 場</span>
+              <span class="font-mono-tabular text-xs" style="color: var(--color-text-muted)">
+                {{ d.date }}
+              </span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <p>
+                <span class="font-semibold" style="color: var(--color-pro-text)">正方（同意）：</span>
+                <span style="color: var(--color-text-primary)">{{ d.proSpeaker }}</span>
+              </p>
+              <p>
+                <span class="font-semibold" style="color: var(--color-con-text)">反方（不同意）：</span>
+                <span style="color: var(--color-text-primary)">{{ d.conSpeaker }}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop & Tablet Table -->
+        <div class="hidden overflow-x-auto md:block">
+          <table class="w-full border-collapse text-left text-sm">
             <thead>
               <tr
                 class="border-b text-xs font-semibold uppercase"

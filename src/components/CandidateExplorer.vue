@@ -872,7 +872,7 @@ onUnmounted(() => {
     <!-- Side-by-Side Comparison Modal -->
     <div
       v-if="compareModalOpen && comparedCandidates.length >= 2"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4"
       style="background-color: rgba(45, 43, 40, 0.62); backdrop-filter: blur(3px)"
       role="dialog"
       aria-modal="true"
@@ -880,7 +880,7 @@ onUnmounted(() => {
       @click.self="compareModalOpen = false"
     >
       <div
-        class="flex max-h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border"
+        class="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border"
         style="
           background-color: var(--color-bg-canvas);
           border-color: var(--color-border-strong);
@@ -888,7 +888,7 @@ onUnmounted(() => {
         "
       >
         <div
-          class="flex items-center justify-between border-b px-6 py-4"
+          class="flex items-center justify-between gap-3 border-b px-4 py-3.5 sm:px-6 sm:py-4"
           style="
             background-color: var(--color-bg-surface);
             border-color: var(--color-border);
