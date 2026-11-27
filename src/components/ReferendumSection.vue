@@ -65,7 +65,11 @@ function formatNum(n: number): string {
   return n.toLocaleString('zh-TW');
 }
 
-function renderThresholdGauge() {
+/**
+ * 繪製全國性公投第 22 案雙重通過門檻互動儀表板 SVG。
+ * @returns 無回傳值，直接更新 gaugeContainer 內之 SVG DOM。
+ */
+function renderThresholdGauge(): void {
   const container = gaugeContainer.value;
   if (!container) return;
 
@@ -166,11 +170,17 @@ function renderThresholdGauge() {
 }
 
 let resizeObserver: ResizeObserver | null = null;
+let lastGaugeWidth = 0;
 
 onMounted(() => {
+  lastGaugeWidth = gaugeContainer.value?.clientWidth ?? 0;
   renderThresholdGauge();
   resizeObserver = new ResizeObserver(() => {
-    renderThresholdGauge();
+    const nextWidth = gaugeContainer.value?.clientWidth ?? 0;
+    if (nextWidth !== lastGaugeWidth) {
+      lastGaugeWidth = nextWidth;
+      renderThresholdGauge();
+    }
   });
   if (gaugeContainer.value) {
     resizeObserver.observe(gaugeContainer.value);
