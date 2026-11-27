@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>頁面重新導向中｜高雄市楠梓區清翔里 115 年投票資訊導覽</title>
+    <meta http-equiv="refresh" content="0; url=/vote/" />
+    <link rel="icon" type="image/svg+xml" href="/vote/favicon.svg" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f5f0e6;
+        color: #2d2b28;
+        font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+        padding: 24px;
+      }
+      main {
+        max-width: 480px;
+        background: #fbf8f1;
+        border: 1px solid #d8cebc;
+        border-radius: 16px;
+        padding: 28px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 1.25rem;
+      }
+      p {
+        margin: 0 0 20px;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: #4f4b45;
+      }
+      a {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        background: #35322e;
+        color: #fbf8f1;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+    </style>
+    <script>
+      (function () {
+        var target = '/vote/' + (window.location.hash || '');
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>找不到指定頁面</h1>
+      <p>正在為您返回「高雄市楠梓區清翔里｜115 年投票資訊導覽」首頁。</p>
+      <a href="/vote/">立即前往投票資訊導覽首頁</a>
+    </main>
+  </body>
+</html>
