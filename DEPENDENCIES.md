@@ -6,9 +6,9 @@
 
 | Package Name | Version | Purpose |
 | :--- | :--- | :--- |
-| Node.js | `20.20.0` | 前端開發伺服器與建置執行環境 |
-| npm | `10.8.2` | 套件相依管理與指令腳本執行 |
-| Python | `3.10.11` | 執行 `ui-ux-pro-max-skill` 本地設計系統檢索腳本（`search.py`） |
+| Node.js | `20.12.2`（CI：`20.x`） | 前端開發伺服器與建置執行環境 |
+| npm | `10.5.0` | 套件相依管理與指令腳本執行（支援 `npm ci` 鎖定安裝） |
+| Python | `3.12.11` | 執行 `ui-ux-pro-max-skill` 本地設計系統檢索腳本（`search.py`） |
 
 ## 2. 執行期外部套件（Dependencies）
 
@@ -33,11 +33,12 @@
 ## 4. 安裝與啟動指令
 
 ```bash
-# 1. 切換至專案目錄
-cd C:\Users\User\.gemini\antigravity\scratch\kaohsiung-qingxiang-2026-vote
+# 1. 下載專案並切換至專案目錄
+git clone https://github.com/nyps1/vote.git
+cd vote
 
-# 2. 安裝相依套件
-npm install
+# 2. 依 package-lock.json 鎖定版本安裝相依套件
+npm ci
 
 # 3. 啟動本機開發伺服器（預設 http://127.0.0.1:5173）
 npm run dev
