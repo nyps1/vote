@@ -1,5 +1,8 @@
 # 高雄市楠梓區清翔里｜115 年投票資訊導覽（2026.11.28）
 
+- **線上網站（GitHub Pages）**：https://nyps1.github.io/vote/
+- **程式碼儲存庫**：https://github.com/nyps1/vote
+
 本專案彙整中華民國 115 年（2026 年）11 月 28 日高雄市楠梓區清翔里之地方公職人員選舉與全國性公民投票案第 22 案完整官方資訊，並依據 [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 設計系統規範建置互動式視覺化網站。
 
 ## 核心功能
@@ -15,3 +18,9 @@
 - 主規範：`design-system/kaohsiung-qingxiang-2026-voter-guide/MASTER.md`
 - 頁面覆寫（溫潤宣紙米色 `#F5F0E6`＋深炭灰 `#2D2B28`）：`design-system/kaohsiung-qingxiang-2026-voter-guide/pages/voter-guide.md`
 - 環境依賴清單：`DEPENDENCIES.md`
+
+## GitHub Pages 自動部署機制
+
+1. 推送提交至 `main` 分支（或手動觸發 Actions 的 `workflow_dispatch`）時，`.github/workflows/deploy.yml` 會自動執行 `npm ci` 與 `npm run build`（含 `vue-tsc --noEmit` 型別檢核與 Vite 正式打包）。
+2. 建置產物 `dist/`（含 `.nojekyll`、`favicon.svg` 與 `404.html`）將由 `peaceiris/actions-gh-pages@v4` 自動發佈至 `gh-pages` 分支，並觸發 GitHub Pages 更新 `https://nyps1.github.io/vote/`。
+3. 專案採用相對基準路徑（`vite.config.ts` 中設定 `base: './'`），可同時相容 GitHub Pages 子路徑與本機 `npm run preview`。
