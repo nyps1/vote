@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/*
+ * Design System Tokens — Generated & Customized via ui-ux-pro-max-skill
+ * Source: design-system/kaohsiung-qingxiang-2026-voter-guide/MASTER.md
+ * Page Override: pages/voter-guide.md (Warm Paper Beige + Deep Charcoal Gray)
+ */
+:root {
+  /* Core Surfaces — Warm Beige Palette */
+  --color-bg-canvas: #F5F0E6;
+  --color-bg-surface: #FBF8F1;
+  --color-bg-muted: #EAE2D3;
+  --color-bg-hover: #E2D8C5;
+  --color-bg-accent-soft: #EFE6D5;
+
+  /* Borders & Dividers */
+  --color-border: #D8CEBC;
+  --color-border-strong: #AEA28C;
+
+  /* Typography — Deep Charcoal Gray Palette (WCAG AAA/AA Verified) */
+  --color-text-primary: #2D2B28;
+  --color-text-secondary: #4F4B45;
+  --color-text-muted: #635E56;
+
+  /* Interactive & Civic Accents */
+  --color-accent-charcoal: #35322E;
+  --color-accent-charcoal-hover: #24221F;
+  --color-on-charcoal: #FBF8F1;
+  --color-accent-terracotta: #8F4F24;
+  --color-accent-terracotta-soft: #F3E6DC;
+
+  /* Referendum Balanced Editorial Semantic Tones */
+  --color-pro-bg: #E5ECE7;
+  --color-pro-border: #B3C9BA;
+  --color-pro-text: #2A4937;
+  --color-con-bg: #F1E3DE;
+  --color-con-border: #D4B4A9;
+  --color-con-text: #6E3626;
+
+  /* Official CEC Ballot Swatches */
+  --ballot-mayor-bg: #F3E2A0;
+  --ballot-mayor-border: #BCA356;
+  --ballot-councilor-bg: #FFFFFF;
+  --ballot-councilor-border: #AEA28C;
+  --ballot-chief-bg: #F2CED4;
+  --ballot-chief-border: #BA868F;
+  --ballot-ref-bg: #FFFFFF;
+  --ballot-ref-border: #AEA28C;
+
+  /* Typography Stacks */
+  --font-heading: "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --font-body: "Noto Sans TC", "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing Rhythm */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Subtle Editorial Shadows */
+  --shadow-sm: 0 1px 2px rgba(45, 43, 40, 0.05);
+  --shadow-md: 0 4px 12px rgba(45, 43, 40, 0.07);
+  --shadow-lg: 0 10px 24px rgba(45, 43, 40, 0.11);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  button, a, select, input {
+    cursor: pointer;
+  }
+
+  input[type="text"], input[type="search"] {
+    cursor: text;
+  }
+
+  /* WCAG 2.2 AA/AAA Visible Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Utility Semantic Classes */
+.font-serif-editorial {
+  font-family: var(--font-heading);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.surface-muted {
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background-color: var(--color-accent-charcoal);
+  color: var(--color-on-charcoal);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+/* Custom Range Slider for Referendum Threshold Simulator */
+input[type="range"].civic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border-strong);
+}
+
+input[type="range"].civic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent-charcoal);
+  border: 2px solid var(--color-bg-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+input[type="range"].civic-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent-charcoal);
+  border: 2px solid var(--color-bg-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
